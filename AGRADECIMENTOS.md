@@ -1,20 +1,20 @@
-# Agradecimentos e licenças
+# Créditos e licenças
 
-## Port / documentação
-- Port e documentação: **Yuki Bits** (e colaboradores do caso de referência).
+## Documentação
 
-## Engine / tecnologias
-- **cocos2d-x** (cocos2d-x.org) — engine do jogo original (MIT). Este
-  repositório não distribui código da engine nem do jogo.
-- **SDL2** / **SDL2_mixer** — janela, input, áudio (zlib).
-- **EGL / OpenGL ES 2.0** — renderização no device (drivers do CFW/Mali).
-- **GNU toolchain** — `aarch64-linux-gnu-gcc`, binutils.
+- Pesquisa, testes do caso de referência e documentação: **YUKI BITS**.
 
-## Ferramentas usadas na análise
-- `objdump`, `nm`, `readelf` (binutils)
-- Ghidra/objdump para disassembly (análise local)
-- Python para scripts auxiliares
+## Tecnologias mencionadas
 
-## Aviso
-Os direitos do jogo pertencente ao caso de referência são do autor original.
-Nenhum arquivo do jogo é distribuído aqui.
+- **cocos2d-x** — engine abordada na documentação. Consulte a licença e os avisos da versão utilizada.
+- **SDL2** e **SDL2_mixer** — bibliotecas de multimídia; consulte as licenças oficiais.
+- **EGL** e **OpenGL ES** — interfaces gráficas fornecidas pelo sistema e pelo driver.
+- **GNU Compiler Collection** e **GNU Binutils** — ferramentas de compilação e inspeção.
+
+## Ferramentas de análise
+
+- `file`, `nm`, `objdump` e `readelf`.
+- Ghidra, para análise estática quando necessário.
+- Python, para utilitários auxiliares.
+
+Este repositório contém documentação e ferramentas auxiliares próprias. Não distribui o código-fonte do loader de referência, bibliotecas proprietárias, aplicações ou assets de terceiros. Cada componente de terceiros permanece sujeito à sua própria licença.
