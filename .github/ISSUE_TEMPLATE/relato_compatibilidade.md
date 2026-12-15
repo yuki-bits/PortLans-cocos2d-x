@@ -1,30 +1,34 @@
 ---
 name: Relato de compatibilidade
-about: Informar se um port Solar2D funciona em um aparelho/CFW
+about: Registrar resultados de testes em um dispositivo Linux portátil
 title: "[COMPAT] "
 labels: compatibilidade
 ---
 
-**Engine:** Solar2D / Corona SDK (versão, se souber)
+**Dispositivo:**
 
-**Tipo de jogo:** (ex.: ação 2D, puzzle — sem anexar o jogo)
+**Sistema/firmware e versão:**
 
-**Aparelho:** (ex.: R36S, RG35XX Plus, RG35XX 2024)
+**Arquitetura:**
 
-**CFW e versão:** (ex.: ArkOS, dArkOS, Knulli)
+**Bibliotecas gráficas disponíveis:**
+- SDL2:
+- EGL:
+- OpenGL ES:
 
-**Modo de vídeo usado:** (`system`, `pan4elec`, `bigpemu`, `bundled` ou automático)
+**Procedimento ou documentação utilizada:**
 
-**Resultado:** (funciona / funciona com problemas / tela preta / não inicia / trava)
+**Resultado:** (funciona / funciona parcialmente / não inicia / falha durante a execução)
 
-**O que foi testado:** imagem, áudio, D-pad, analógico, Start/Select, saída, save
+**Testes realizados:**
+- [ ] Inicialização
+- [ ] Vídeo
+- [ ] Áudio
+- [ ] Controles
+- [ ] Encerramento
 
-**Trecho do `port_boot.log`:**
+**Trecho de log sem dados pessoais:**
 
-```text
-cole aqui as linhas de VIDEO, GL, input e EXIT CODE
-```
+**Observações:**
 
-**Observação:**
-
-> Não anexe APK, assets, saves de terceiros nem dados pessoais.
+> Não anexe aplicações, bibliotecas proprietárias, assets, saves ou dados pessoais.
