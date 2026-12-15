@@ -4,12 +4,20 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Python syntax
         run: python3 -m py_compile tools/check_so.py
@@ -17,29 +25,47 @@ jobs:
       - name: Local Markdown links
         run: |
           python3 - <<'PY'
-          import os, re, sys
+          import os
+          import re
+          import sys
+          from urllib.parse import unquote, urlsplit
 
-          bad = []
-          for root, dirs, files in os.walk("."):
-              dirs[:] = [d for d in dirs if d not in (".git",)]
+          root_dir = os.path.abspath(".")
+          markdown_files = []
+          broken = []
+
+          for current, dirs, files in os.walk(root_dir):
+              dirs[:] = [name for name in dirs if name != ".git"]
               for name in files:
-                  if not name.endswith(".md"):
-                      continue
-                  path = os.path.join(root, name)
-                  text = open(path, encoding="utf-8").read()
-                  for match in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
-                      link = match.group(1).strip()
-                      if link.startswith(("http", "#", "mailto:")):
-                          continue
-                      link = link.split("#")[0]
-                      if not link:
-                          continue
-                      target = os.path.normpath(os.path.join(root, link))
-                      if not os.path.exists(target):
-                          bad.append(f"{path}: {link}")
+                  if name.lower().endswith(".md"):
+                      markdown_files.append(os.path.join(current, name))
 
-          for item in bad:
+          pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+
+          for path in markdown_files:
+              with open(path, encoding="utf-8") as source:
+                  content = source.read()
+
+              for match in pattern.finditer(content):
+                  raw = match.group(1).strip()
+                  target = urlsplit(raw)
+
+                  if target.scheme or target.netloc or not target.path:
+                      continue
+
+                  local_path = os.path.normpath(
+                      os.path.join(os.path.dirname(path), unquote(target.path))
+                  )
+
+                  if not local_path.startswith(root_dir + os.sep) and local_path != root_dir:
+                      broken.append(f"{os.path.relpath(path, root_dir)}: caminho fora do repositório: {raw}")
+                  elif not os.path.exists(local_path):
+                      broken.append(f"{os.path.relpath(path, root_dir)}: destino inexistente: {raw}")
+
+          for item in broken:
               print(item)
-          print(f"links quebrados: {len(bad)}")
-          sys.exit(1 if bad else 0)
+
+          print(f"Arquivos Markdown verificados: {len(markdown_files)}")
+          print(f"Links locais inválidos: {len(broken)}")
+          sys.exit(1 if broken else 0)
           PY
