@@ -1,5 +1,5 @@
 title: PortLans cocos2d-x
-description: Base de conhecimento para portar jogos cocos2d-x (Android ARM64 .so) para portáteis Linux ARM64 com um loader próprio.
+description: Documentação técnica para análise e adaptação de aplicações cocos2d-x Android ARM64 em dispositivos portáteis Linux ARM64.
 url: https://yuki-bits.github.io
 baseurl: /PortLans-cocos2d-x
 markdown: kramdown
