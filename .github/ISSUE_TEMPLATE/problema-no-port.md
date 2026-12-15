@@ -1,30 +1,26 @@
 ---
-name: Problema em um port
-about: O port não abriu, deu tela preta, travou ou perdeu o save
-title: "[PROBLEMA] "
+name: Problema técnico
+about: Relatar um problema relacionado à documentação ou aos procedimentos
+title: "[BUG] "
 labels: bug
 ---
 
-**Aparelho e CFW:**
+**Documento ou procedimento relacionado:**
 
-**Engine Solar2D / versão do jogo, se souber:**
+**Ambiente utilizado:**
+- Aparelho:
+- Sistema/firmware:
+- Arquitetura:
+- Versões relevantes:
 
-**Sintoma:** (tela preta com áudio, crash ao abrir, controles mortos, save não
-persiste, efeito visual errado...)
+**Comportamento observado:**
 
-**Modo de vídeo:** (`system`, `pan4elec`, `bigpemu`, `bundled`, automático ou
-desconhecido)
+**Resultado esperado:**
 
-**Como reproduzir:**
+**Etapas para reproduzir:**
 
-**O que já tentou:** (outro modo de vídeo, `PORT_VIDEO_TEST=1`, outro
-launcher...)
+**Mensagens de erro ou logs relevantes:**
 
-**Logs:**
-- [ ] trecho do `port_boot.log`
-- [ ] `video-selftest-*.log`, se for problema de imagem
-- [ ] saída do `EXIT CODE`
+**O que já foi verificado:**
 
-**Anexos:** foto ou vídeo curto ajudam, mas remova dados pessoais.
-
-> Não anexe APK, assets, saves de terceiros nem arquivos protegidos.
+> Não anexe APKs, bibliotecas proprietárias, assets, saves, credenciais ou dados pessoais.
