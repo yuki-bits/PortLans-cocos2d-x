@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-\"\"\"Inspeção rápida de um .so ARM64 (Android/cocos2d-x) ANTES de portar.
+"""Inspeção rápida de um .so ARM64 (Android/cocos2d-x) ANTES de portar.
 
 Uso:
   python3 tools/check_so.py libgame.so
 
 Mostra: arquitetura, NEEDED, exports JNI, imports suspeitos (Bionic/Android),
 e contagem de símbolos cocos2d. Não modifica nada.
-\"\"\"
+"""
 import os, re, subprocess, sys
 
 def run(cmd):
