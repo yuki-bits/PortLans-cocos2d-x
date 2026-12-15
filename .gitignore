@@ -1,0 +1,18 @@
+# Jogos e assets não entram no repositório
+*.apk
+*.obb
+*.zip
+*.car
+*.lu
+*.log
+
+# Builds e saídas locais
+build/
+build-*/
+dist/
+jogo/
+save/
+
+# Sistema
+.DS_Store
+Thumbs.db

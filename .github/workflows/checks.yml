@@ -1,0 +1,45 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python syntax
+        run: python3 -m py_compile tools/car_extract.py
+
+      - name: Local Markdown links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          bad = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in (".git",)]
+              for name in files:
+                  if not name.endswith(".md"):
+                      continue
+                  path = os.path.join(root, name)
+                  text = open(path, encoding="utf-8").read()
+                  for match in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
+                      link = match.group(1).strip()
+                      if link.startswith(("http", "#", "mailto:")):
+                          continue
+                      link = link.split("#")[0]
+                      if not link:
+                          continue
+                      target = os.path.normpath(os.path.join(root, link))
+                      if not os.path.exists(target):
+                          bad.append(f"{path}: {link}")
+
+          for item in bad:
+              print(item)
+          print(f"links quebrados: {len(bad)}")
+          sys.exit(1 if bad else 0)
+          PY

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" href="{{ site.baseurl }}/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ site.baseurl }}/" aria-label="PortLans Solar2D - início">
+        <span class="brand-mark">PL<span class="brand-dot">.</span></span>
+        <span class="brand-name">PortLans<span class="brand-sep">/</span><b>Solar2D</b></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="{{ site.baseurl }}/">Início</a>
+        <a href="{{ site.baseurl }}/#comece-por-aqui">Base</a>
+        <a href="{{ site.baseurl }}/COMPATIBILIDADE.html">Compatibilidade</a>
+        <a href="{{ site.baseurl }}/docs/11-tutorial-passo-a-passo.html">Tutorial</a>
+        <a class="nav-gh" href="{{ site.github.repository_url }}">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap{% if page.readme or page.path contains 'docs/' %} readme{% endif %}">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">PL<span class="brand-dot">.</span></span>
+        <span>PortLans Solar2D <span class="muted">/ base de conhecimento</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="{{ site.github.repository_url }}">Repositório</a>
+        <a href="{{ site.github.repository_url }}/issues">Issues</a>
+        <a href="https://github.com/yuki-bits">yuki-bits</a>
+      </div>
+      <p class="footer-note">Uso pessoal, a partir de uma cópia própria. Sem jogos, sem assets, sem distribuição.</p>
+    </div>
+  </footer>
+
+  <script>
+    // No GitHub Pages, os documentos são publicados como .html.
+    // No GitHub, os links .md continuam funcionando no visualizador de Markdown.
+    document.querySelectorAll('a[href$=".md"]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href.indexOf('://') !== -1) return;
+      link.setAttribute('href', href.replace(/\.md$/, '.html'));
+    });
+  </script>
+</body>
+</html>
