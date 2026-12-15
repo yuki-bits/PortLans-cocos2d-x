@@ -1,21 +1,54 @@
-# Jogos e assets não entram no repositório
+# Aplicações e arquivos de terceiros
 *.apk
+*.aab
 *.obb
-*.zip
+*.so
+*.dll
+*.dylib
+*.exe
+*.o
+*.a
 *.car
 *.lu
-*.log
+*.rom
+*.iso
+*.bin
+*.zip
+*.7z
+*.tar
+*.tar.gz
 
-# Builds e saídas locais
+# Dados locais, saves e logs
+*.log
+*.sav
+*.save
+save/
+saves/
+userdata/
+jogo/
+games/
+
+# Builds e saídas
 build/
 build-*/
 dist/
-jogo/
-save/
+out/
+__pycache__/
+*.py[cod]
 
-# Sistema
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Sistema e editores
 .DS_Store
 Thumbs.db
-
-__pycache__/
-*.pyc
+.idea/
+.vscode/
